@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="권현성의 Frontend와 Infrastructure & DevOps 포트폴리오를 선택해 볼 수 있습니다."
+    />
+    <title>권현성 | 포트폴리오 선택</title>
+    <link
+      rel="icon"
+      href="infra-portfolio/assets/favicon-smile.ico"
+      sizes="any"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #102849;
+        --muted: #5d7189;
+        --line: #d5e1ed;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: #f7faff;
+        color: var(--ink);
+        font-family:
+          Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        line-height: 1.65;
+        word-break: keep-all;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid #397fd0;
+        outline-offset: 5px;
+      }
+      .wrap {
+        width: min(1140px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+      .skip {
+        position: fixed;
+        z-index: 10;
+        top: -80px;
+        left: 12px;
+        padding: 9px 14px;
+        background: var(--ink);
+        color: #fff;
+      }
+      .skip:focus {
+        top: 12px;
+      }
+      .header {
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+      }
+      .header-inner {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 850;
+        letter-spacing: 0.06em;
+      }
+      .brand span {
+        color: #5695d3;
+      }
+      .header-label {
+        color: #70849b;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+      }
+      .intro {
+        padding: 76px 0 43px;
+      }
+      .eyebrow {
+        margin: 0 0 14px;
+        color: #5179a3;
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 0.2em;
+      }
+      h1 {
+        max-width: 850px;
+        margin: 0;
+        font-size: clamp(34px, 5vw, 62px);
+        line-height: 1.22;
+        letter-spacing: -0.055em;
+      }
+      h1 em {
+        color: #3479bd;
+        font:
+          italic 1em Georgia,
+          serif;
+        letter-spacing: -0.025em;
+      }
+      .intro-copy {
+        max-width: 650px;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.8;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        padding-bottom: 86px;
+      }
+      .choice {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        min-height: 354px;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 34px 36px;
+        border: 1px solid #bdd3e8;
+        border-radius: 19px;
+        background: #fff;
+        box-shadow: 0 18px 44px #16395b0a;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .choice:hover {
+        transform: translateY(-4px);
+        border-color: #6d9fce;
+        box-shadow: 0 24px 50px #16395b17;
+      }
+      .choice-infra {
+        border-color: #193d64;
+        background: #173254;
+        color: #fff;
+      }
+      .choice-infra:hover {
+        border-color: #568abb;
+      }
+      .choice-number {
+        position: absolute;
+        top: 6px;
+        right: 25px;
+        color: #edf4fc;
+        font:
+          italic 106px/1 Georgia,
+          serif;
+        pointer-events: none;
+      }
+      .choice-infra .choice-number {
+        color: #ffffff12;
+      }
+      .choice-label {
+        position: relative;
+        width: fit-content;
+        padding: 5px 10px;
+        border: 1px solid #c3d8ed;
+        border-radius: 5px;
+        color: #376fa6;
+        font-size: 11px;
+        font-weight: 850;
+        letter-spacing: 0.14em;
+      }
+      .choice-infra .choice-label {
+        border-color: #83a5c9;
+        color: #d0e4fa;
+      }
+      .choice h2 {
+        position: relative;
+        margin: 50px 0 10px;
+        font-size: clamp(28px, 3vw, 40px);
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+      }
+      .choice p {
+        position: relative;
+        max-width: 390px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+      .choice-infra p {
+        color: #c8d9ec;
+      }
+      .choice-foot {
+        position: relative;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: auto;
+        padding-top: 35px;
+      }
+      .choice-stack {
+        color: #7990a9;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .choice-infra .choice-stack {
+        color: #a9c5e2;
+      }
+      .choice-action {
+        flex: none;
+        border-bottom: 1px solid currentColor;
+        padding-bottom: 2px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 24px 0 30px;
+        border-top: 1px solid var(--line);
+        color: #71849a;
+        font-size: 12px;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-links a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 700px) {
+        .wrap {
+          width: calc(100% - 36px);
+        }
+        .intro {
+          padding: 58px 0 32px;
+        }
+        .intro-copy {
+          font-size: 15px;
+        }
+        .choices {
+          grid-template-columns: 1fr;
+          gap: 14px;
+          padding-bottom: 58px;
+        }
+        .choice {
+          min-height: 300px;
+          padding: 27px;
+        }
+        .choice h2 {
+          margin-top: 39px;
+        }
+        .choice-foot {
+          align-items: start;
+          flex-direction: column;
+          gap: 10px;
+          padding-top: 28px;
+        }
+        .choice-number {
+          font-size: 86px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .choice {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">본문으로 바로가기</a>
+    <header class="header">
+      <div class="header-inner wrap">
+        <span class="brand" aria-label="권현성">KHS<span>.</span></span
+        ><span class="header-label">PORTFOLIO INDEX</span>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">KWON HYEONSEONG / TWO PRACTICES</p>
+        <h1 id="page-title">
+          사용자에게 닿는 화면과<br /><em>그 화면을 지탱하는 시스템.</em>
+        </h1>
+        <p class="intro-copy">
+          권현성의 작업을 두 분야로 정리했습니다. 관심 있는 포트폴리오를 선택해
+          살펴보세요.
+        </p>
+      </section>
+      <section class="choices" aria-label="포트폴리오 선택">
+        <a class="choice choice-fe" href="legacy/html/index.html">
+          <span class="choice-number" aria-hidden="true">01</span>
+          <span class="choice-label">FRONTEND</span>
+          <h2>Frontend</h2>
+          <p>
+            화면과 데이터 흐름을 설계하고 구현한 작업을 소개합니다. 공통
+            컴포넌트, 서비스 화면, 데이터 시각화 사례를 볼 수 있습니다.
+          </p>
+          <span class="choice-foot"
+            ><span class="choice-stack">React / TypeScript / UI</span
+            ><span class="choice-action">FE 포트폴리오 보기</span></span
+          >
+        </a>
+        <a class="choice choice-infra" href="infra-portfolio/index.html">
+          <span class="choice-number" aria-hidden="true">02</span>
+          <span class="choice-label">INFRASTRUCTURE / DEVOPS</span>
+          <h2>Infrastructure<br />&amp; DevOps</h2>
+          <p>
+            Kubernetes 배포와 운영 문제를 추적한 과정을 소개합니다. GitOps 복구,
+            이미지 교체, 변경안 설계 사례를 볼 수 있습니다.
+          </p>
+          <span class="choice-foot"
+            ><span class="choice-stack">Kubernetes / GitOps / Operations</span
+            ><span class="choice-action">인프라 포트폴리오 보기</span></span
+          >
+        </a>
+      </section>
+    </main>
+    <footer class="footer wrap">
+      <span>© 2026 권현성</span>
+      <div class="footer-links">
+        <a
+          href="https://github.com/goodsosbva"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        ><a
+          href="https://goodsosbva.tistory.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >기술 블로그</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

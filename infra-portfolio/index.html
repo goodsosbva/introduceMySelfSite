@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>권현성 | Infrastructure &amp; DevOps Engineer</title>
+        <meta name="description" content="권현성의 인프라 및 DevOps 자기소개 사이트. Kubernetes 운영 사례와 학습 기록을 소개합니다." />
+        <link rel="icon" href="assets/favicon-smile.ico" sizes="any" />
+        <link rel="stylesheet" href="assets/editorial-home.css" />
+        <link rel="stylesheet" href="assets/profile-card.css" />
+        <link rel="stylesheet" href="assets/portfolio-sections.css" />
+        <link rel="stylesheet" href="assets/devops-preview.css" />
+        <script src="assets/profile-card.js" defer></script>
+    </head>
+    <body>
+        <a class="skip" href="#main">본문으로 바로가기</a>
+        <header class="header">
+            <nav class="nav wrap" aria-label="주요 메뉴">
+                <a class="nav-github" href="https://github.com/goodsosbva" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="brand" href="#main" aria-label="권현성 홈">KHS</a>
+                <div class="nav-links">
+                    <a href="#profile">프로필</a>
+                    <a href="#work">사례</a>
+                    <a href="#study">학습</a>
+                    <a href="#scope">역량</a>
+                    <a href="#contact">연락</a>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main" tabindex="-1">
+            <section class="hero wrap" aria-labelledby="hero-title">
+                <p class="hero-word" aria-hidden="true">Portfolio</p>
+                <div class="profile-reveal" data-profile-reveal>
+                    <nav id="profile-links" class="profile-socials" inert aria-hidden="true" aria-label="권현성의 외부 링크">
+                        <a href="https://github.com/goodsosbva" target="_blank" rel="noopener noreferrer" aria-label="GitHub 새 탭에서 열기" title="GitHub">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.97 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.6 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.54.23 2.68.11 2.97.73.79 1.16 1.79 1.16 3.02 0 4.33-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://goodsosbva.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="티스토리 기술 블로그 새 탭에서 열기" title="기술 블로그">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="5" r="3"/><circle cx="12" cy="5" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="19" r="3"/></g></svg>
+                            <span>기술 블로그</span>
+                        </a>
+                    </nav>
+                    <button class="profile-cover" type="button" aria-expanded="false" aria-controls="profile-links" aria-describedby="profile-drag-hint">
+                        <img src="assets/profile-photo.jpg" alt="" width="180" height="180" draggable="false" />
+                        <span class="profile-signature">Infra &amp; DevOps</span>
+                        <span class="sr-only">GitHub와 기술 블로그 링크 펼치기</span>
+                    </button>
+                    <p class="profile-drag-hint" id="profile-drag-hint">사진 위에 마우스를 올리거나 드래그해 보세요</p>
+                </div>
+                <p class="hero-label">INFRASTRUCTURE / DEVOPS / KUBERNETES</p>
+                <h1 id="hero-title">한 번 붙잡은 문제의 원인을 <em>끝까지 파고들어</em>, 같은 문제가 반복되지 않도록 고치는 권현성입니다<span>.</span></h1>
+                <p class="hero-summary">Kubernetes와 배포 환경에서 문제의 경로를 추적하고, 개선 내용을 기록과 자동화로 남깁니다.</p>
+                <div class="hero-actions"><a href="#scope">수행 역량 보기</a><a href="#work">운영 사례 보기</a></div>
+            </section>
+
+            <section id="conversation" class="conversation wrap" aria-label="엔지니어 소개">
+                <div class="chat-window">
+                    <div class="chat-header">
+                        <span class="avatar" aria-hidden="true">HS</span>
+                        <div><strong>권현성</strong><span>Infrastructure &amp; DevOps Engineer</span></div>
+                    </div>
+                    <div class="messages">
+                        <p class="bubble question">어떤 인프라 엔지니어가 되고 싶나요?</p>
+                        <p class="bubble answer">문제가 생긴 경로와 구조를 끝까지 이해하겠습니다. 원인을 고치고 판단 과정과 점검 방법을 기록과 자동화로 남겨 같은 문제가 반복되지 않게 하겠습니다.</p>
+                    </div>
+                    <form class="chat-compose" id="chat-compose">
+                        <label class="sr-only" for="chat-input">메일로 보낼 메시지</label>
+                        <input id="chat-input" name="message" type="text" maxlength="500" placeholder="메시지를 입력하세요" required />
+                        <button type="submit" aria-label="입력한 메시지로 메일 작성">메일 작성</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="profile" class="section profile wrap" aria-labelledby="profile-title">
+                <div class="section-heading">
+                    <p class="section-kicker">ABOUT ME</p>
+                    <h2 id="profile-title">Profile<span>.</span></h2>
+                </div>
+                <div class="profile-intro">
+                    <p class="profile-lead">구축할 때는 재현 가능하게,<br />운영할 때는 문제를 찾기 쉽게.</p>
+                    <p>클라우드 플랫폼 제품 개발 경험을 바탕으로 인프라 구성, 배포, 운영 문제를 한 흐름으로 다룹니다. 실무에서 다룬 배포 복구와 이미지 교체, 직접 학습한 Kubernetes 구조를 구분해 기록합니다.</p>
+                </div>
+                <div id="career" class="career-list" aria-label="경력">
+                    <div class="list-heading"><h3>Experience</h3></div>
+                    <div class="career-row"><strong>오케스트로</strong><span>클라우드 플랫폼 제품 개발과 배포, 운영 지원</span><time>2023.09 — 현재</time></div>
+                    <div class="career-row"><strong>카수리</strong><span>예약 서비스 개발</span><time>2023.02 — 2023.08</time></div>
+                    <div class="career-row"><strong>뉴스젤리</strong><span>서비스 화면 개발</span><time>2022.12 — 2023.01</time></div>
+                </div>
+            </section>
+
+            <section id="scope" class="section skills wrap" aria-labelledby="scope-title">
+                <div class="section-heading skills-heading">
+                    <div><p class="section-kicker">WHAT I DO</p><h2 id="scope-title">Scope<span>.</span></h2></div>
+                    <p class="section-description">서비스를 안정적으로 변경하고 운영하기 위해 맡을 수 있는 일을 정리했습니다.</p>
+                </div>
+                <div class="skills-list scope-list">
+                    <div><h3>01 / Kubernetes &amp; Helm</h3><p>기존 차트와 <code>values.yaml</code>을 읽고 변경 사항을 원본 설정에 반영합니다. 렌더링 결과, 배포 영향, 롤백 경로를 동료와 함께 검토할 수 있습니다.</p></div>
+                    <div><h3>02 / AWS &amp; Terraform</h3><p>작은 서비스의 AWS 인프라를 코드로 생성하고, 변경과 철거까지 같은 구성에서 관리할 수 있습니다.</p></div>
+                    <div><h3>03 / Linux &amp; Network</h3><p>접속 장애가 나면 DNS, TCP, TLS, 프로세스 순서로 확인해 실패 구간을 좁힐 수 있습니다.</p></div>
+                    <div><h3>04 / Automation &amp; Monitoring</h3><p>반복 점검을 스크립트로 줄이고, 모니터링 신호를 알림과 장애 대응 흐름으로 연결할 수 있습니다.</p></div>
+                    <div><h3>05 / CI/CD Safety</h3><p>테스트 실패 시 배포를 멈추고, 배포 결과 확인과 롤백 절차를 파이프라인에 넣을 수 있습니다.</p></div>
+                </div>
+            </section>
+
+            <section id="work" class="section projects wrap" aria-labelledby="work-title">
+                <div class="section-heading projects-heading">
+                    <div><p class="section-kicker">SELECTED WORK</p><h2 id="work-title">Projects<span>.</span></h2></div>
+                    <p class="section-description">사례를 선택하면 문제를 파악한 과정과 맡은 일, 확인한 결과를 자세히 볼 수 있습니다.</p>
+                </div>
+                <div class="work-showcase">
+                    <a class="showcase-card" href="case-gitops.html">
+                        <div class="showcase-diagram" aria-hidden="true"><img src="assets/diagrams/gitops-architecture.svg" alt="" width="1000" height="610" loading="lazy" /></div>
+                        <div class="showcase-copy"><span class="showcase-index">01 / 실무 조치 / GITOPS</span><h3>GitOps 배포 복구</h3><p>Git 동기화가 다시 시작된 뒤에도 새 Pod가 뜨지 않았습니다. 두 실패를 분리해 배포가 끝나는 지점까지 확인했습니다.</p><div class="showcase-stack"><span>Argo CD</span><span>Harbor</span><span>Kubernetes</span></div><span class="showcase-link">사례 읽기</span></div>
+                    </a>
+                    <a class="showcase-card" href="case-image-patch.html">
+                        <div class="showcase-diagram" aria-hidden="true"><img src="assets/diagrams/image-patch-architecture.svg" alt="" width="1000" height="610" loading="lazy" /></div>
+                        <div class="showcase-copy"><span class="showcase-index">02 / 실무 조치 / CONTAINER PLATFORM</span><h3>폐쇄망 Kubernetes 이미지 패치</h3><p>이미지 업로드와 Pod의 이미지 수신 경로가 달랐습니다. 반입부터 교체, 롤아웃 확인까지의 흐름을 정리했습니다.</p><div class="showcase-stack"><span>Kubernetes</span><span>Linux</span><span>Nexus</span></div><span class="showcase-link">사례 읽기</span></div>
+                    </a>
+                    <a class="showcase-card" href="case-security-plan.html">
+                        <div class="showcase-diagram" aria-hidden="true"><img src="assets/diagrams/security-plan-architecture.svg" alt="" width="1000" height="610" loading="lazy" /></div>
+                        <div class="showcase-copy"><span class="showcase-index">03 / 변경안 설계 / SECURITY</span><h3>보안 패치 대응 설계</h3><p>패치 대상이 여러 실행 환경에 흩어져 있었습니다. 변경 위치와 실제 반영을 확인할 순서를 나눠 설계했습니다.</p><div class="showcase-stack"><span>Jenkins</span><span>Helm</span><span>NGINX</span></div><span class="showcase-link">설계 기록 읽기</span></div>
+                    </a>
+                </div>
+            </section>
+
+            <section id="study" class="section projects wrap" aria-labelledby="study-title">
+                <div class="section-heading projects-heading">
+                    <div><p class="section-kicker">LEARNING LOG</p><h2 id="study-title">Notes<span>.</span></h2></div>
+                    <p class="section-description">실무 작업 기록과 개인 실습을 분리해 블로그 원문으로 연결했습니다.</p>
+                </div>
+                <div class="project-list">
+                    <a class="project-row" href="https://goodsosbva.tistory.com/474" target="_blank" rel="noopener noreferrer"><span class="project-number">01</span><div><span class="tag">실무 기록 / 이미지 배포</span><h3>폐쇄망 이미지 반입부터 Kubernetes 적용까지</h3><p>tar 이미지의 적재, Nexus 등록, Deployment 변경과 롤아웃 확인 순서를 기록했습니다.</p></div></a>
+                    <a class="project-row" href="https://goodsosbva.tistory.com/486" target="_blank" rel="noopener noreferrer"><span class="project-number">02</span><div><span class="tag">실무 기록 / 요청 경로</span><h3>Istio 도메인과 포트 변경 과정</h3><p>HAProxy부터 Gateway와 VirtualService까지 요청이 지나는 경로와 404가 발생한 지점을 분석했습니다.</p></div></a>
+                    <a class="project-row" href="https://goodsosbva.tistory.com/452" target="_blank" rel="noopener noreferrer"><span class="project-number">03</span><div><span class="tag">개인 실습 / GitOps</span><h3>Minikube에서 Argo CD 설치와 Application 생성</h3><p>Windows 환경에서 Argo CD를 설치하고 Application을 만드는 실습 과정을 정리했습니다.</p></div></a>
+                </div>
+                <a class="blog-more" href="https://goodsosbva.tistory.com/" target="_blank" rel="noopener noreferrer">기술 블로그 전체 보기</a>
+            </section>
+
+            <section id="skills" class="section skills wrap" aria-labelledby="skills-title">
+                <div class="section-heading skills-heading">
+                    <div><p class="section-kicker">CORE TOOLKIT</p><h2 id="skills-title">Skills<span>.</span></h2></div>
+                    <p class="section-description">인프라 구성, 서비스 전달, 운영 안정성에 필요한 기술을 묶었습니다.</p>
+                </div>
+                <div class="skill-showcase">
+                    <article class="skill-card"><p class="skill-number">01 / HANDS-ON</p><h3>Kubernetes 배포 흐름을 확인합니다.</h3><p class="skill-detail">이미지 등록, Deployment 변경, 롤아웃과 요청 경로를 다뤘습니다.</p><div class="skill-logos"><span>Kubernetes</span><span>Linux</span><span>Docker</span><span>Helm</span><span>Nexus</span></div></article>
+                    <article class="skill-card"><p class="skill-number">02 / HANDS-ON</p><h3>배포 실패 지점을 좁혀 복구합니다.</h3><p class="skill-detail">저장소 연결과 레지스트리 인증을 별도 단계로 확인했습니다.</p><div class="skill-logos"><span>GitLab</span><span>Jenkins</span><span>Argo CD</span><span>Harbor</span><span>containerd</span></div></article>
+                    <article class="skill-card"><p class="skill-number">03 / OPERATIONS</p><h3>인프라 변경을 코드와 검증으로 관리합니다.</h3><p class="skill-detail">AWS와 Terraform으로 구성을 관리하고, 네트워크 진단과 모니터링을 배포 확인에 연결합니다.</p><div class="skill-logos"><span>AWS</span><span>Terraform</span><span>Network</span><span>Observability</span><span>GitOps</span></div></article>
+                </div>
+            </section>
+
+            <section id="certificates" class="section certificates wrap" aria-labelledby="certificates-title">
+                <div class="section-heading certificates-heading"><div><p class="section-kicker">PROFESSIONAL CREDENTIALS</p><h2 id="certificates-title">Certificates<span>.</span></h2></div><p class="section-description">인프라 운영과 개발의 기초를 뒷받침하는 자격입니다.</p></div>
+                <div class="certificate-grid">
+                    <article class="certificate-card"><span>2026.01</span><h3>CKA</h3><p>Certified Kubernetes Administrator</p></article>
+                    <article class="certificate-card"><span>2023.06</span><h3>리눅스마스터 2급</h3><p>Linux Master Level 2</p></article>
+                    <article class="certificate-card"><span>2021.08</span><h3>정보처리기사</h3><p>Software Engineer</p></article>
+                </div>
+            </section>
+            <section id="contact" class="section contact wrap" aria-labelledby="contact-title">
+                <p class="section-kicker">GET IN TOUCH</p><h2 id="contact-title">Let's talk<span>.</span></h2><p>함께 일할 이야기가 있다면 연락해 주세요.</p><a href="mailto:goodsosbva@naver.com">goodsosbva@naver.com</a>
+            </section>
+        </main>
+        <footer class="footer wrap"><span>© 2026 권현성. Infrastructure &amp; DevOps Engineer.</span><a href="../index.html">포트폴리오 선택</a><a href="#main">맨 위로</a></footer>
+        <script>
+            document.getElementById('chat-compose').addEventListener('submit', function (event) {
+                event.preventDefault();
+                const message = document.getElementById('chat-input').value.trim();
+                if (!message) return;
+                window.location.href = 'mailto:goodsosbva@naver.com?subject=' + encodeURIComponent('포트폴리오 문의') + '&body=' + encodeURIComponent(message);
+            });
+        </script>
+    </body>
+</html>

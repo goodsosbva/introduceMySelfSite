@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>폐쇄망 Kubernetes 이미지 패치 | 권현성</title>
+    <meta name="description" content="폐쇄망에서 이미지를 반입하고 Nexus와 Kubernetes Deployment에 적용한 권현성의 운영 사례" />
+    <link rel="icon" href="assets/favicon-smile.ico" sizes="any" />
+    <link rel="stylesheet" href="assets/editorial-home.css" />
+    <link rel="stylesheet" href="assets/case-page.css" />
+</head>
+<body>
+    <a class="skip" href="#main">본문으로 바로가기</a>
+    <header class="header">
+        <nav class="nav wrap" aria-label="주요 메뉴">
+            <a class="nav-github" href="https://github.com/goodsosbva" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="brand" href="index.html" aria-label="권현성 홈">KHS</a>
+            <div class="nav-links"><a href="index.html#profile">프로필</a><a href="index.html#work">사례</a><a href="index.html#study">학습</a><a href="index.html#scope">역량</a><a href="index.html#contact">연락</a></div>
+        </nav>
+    </header>
+    <main id="main" tabindex="-1">
+        <section class="case-hero wrap" aria-labelledby="case-title">
+            <a class="case-back" href="index.html#work">프로젝트 목록</a>
+            <p class="section-kicker">CASE 02 / 실무 조치 / KUBERNETES</p>
+            <h1 id="case-title">이미지를 올린 주소와<br /><em>Pod가 받는 주소가 달랐습니다.</em></h1>
+            <p class="case-lede">외부에서 받은 컨테이너 이미지 두 개를 폐쇄망에 반입해 내부 레지스트리에 등록했습니다. 업로드 경로와 이미지 수신 경로를 구분해 두 Deployment를 교체했습니다.</p>
+            <dl class="case-facts">
+                <div><dt>담당 범위</dt><dd>이미지 반입, Nexus 등록, Deployment 변경과 검증</dd></div>
+                <div><dt>기술 환경</dt><dd>SFTP, nerdctl, Nexus, Kubernetes, Linux</dd></div>
+                <div><dt>확인한 결과</dt><dd>두 서비스의 새 이미지 사용과 롤아웃 상태 확인</dd></div>
+            </dl>
+        </section>
+        <div class="case-layout wrap">
+            <aside class="case-toc"><nav aria-label="사례 목차"><p>이 사례의 흐름</p><a href="#situation">상황과 목표</a><a href="#decision">핵심 판단</a><a href="#action">담당한 작업</a><a href="#verification">결과와 검증 범위</a></nav></aside>
+            <article class="case-article">
+                <section id="situation">
+                    <p class="section-kicker">01 / SITUATION</p>
+                    <h2>파일 전송부터 서비스 교체까지 이어야 했습니다.</h2>
+                    <p>이미지는 tar 파일로 전달됐고, 대상 Kubernetes 클러스터는 외부 레지스트리에 직접 접근하지 않는 환경이었습니다. 파일을 서버에 옮기는 것만으로는 새 버전이 배포되지 않습니다.</p>
+                    <p>기존 Deployment의 이미지 주소를 남긴 뒤 tar 이미지를 적재하고 내부 Nexus에 등록했습니다. 이후 두 Deployment가 새 이미지를 실제로 받아 실행하는지 확인해야 했습니다.</p>
+                    <figure class="architecture-figure">
+                        <div class="architecture-scroll"><img src="assets/diagrams/image-patch-architecture.svg" alt="외부 tar 이미지가 SFTP로 작업 노드에 반입되고 Nexus로 Push된 뒤 Kubernetes Deployment와 Pod가 별도 Pull 주소로 이미지를 수신하는 구성도입니다." width="1000" height="610" loading="lazy" /></div>
+                        <figcaption>이미지를 올리는 경로와 Pod가 받는 경로를 한 그림에 분리했습니다. 두 주소를 구분한 것이 이 작업의 핵심 판단이었습니다.<span class="architecture-hint">화면이 좁으면 그림을 좌우로 움직여 볼 수 있습니다.</span></figcaption>
+                    </figure>
+                </section>
+                <section id="decision">
+                    <p class="section-kicker">02 / DECISION</p>
+                    <h2>Push 성공과 Pull 성공을 따로 봤습니다.</h2>
+                    <p>작업 노드에서 Nexus에 올릴 때 사용하는 주소와 Kubernetes Pod가 이미지를 받을 때 사용하는 주소가 달랐습니다. 그래서 이미지 업로드에 성공한 주소를 Deployment에 그대로 넣을 수 없었습니다.</p>
+                    <div class="case-note"><strong>핵심 선택</strong><p>nerdctl의 재태깅과 업로드에는 Push 경로를 사용하고, Deployment의 image 필드에는 Pod가 접근할 수 있는 Pull 경로를 지정했습니다.</p></div>
+                    <p>tar 파일 이름과 tar 안에 저장된 이미지 이름도 다를 수 있습니다. 적재 후 실제 이미지 이름과 태그를 확인해 재태깅 대상을 정했습니다.</p>
+                </section>
+                <section id="action">
+                    <p class="section-kicker">03 / ACTION</p>
+                    <h2>기존 상태를 남기고 두 이미지를 교체했습니다.</h2>
+                    <table class="case-table"><tbody>
+                        <tr><th scope="row">변경 전</th><td>대상 클러스터와 두 Deployment를 확인하고 YAML을 저장해 기존 이미지 주소를 남겼습니다.</td></tr>
+                        <tr><th scope="row">이미지 등록</th><td>SFTP 반입 후 nerdctl로 tar 이미지를 적재하고, Nexus의 Push 경로로 재태깅해 올렸습니다.</td></tr>
+                        <tr><th scope="row">배포 변경</th><td>두 Deployment의 image 필드를 Pod가 접근하는 Pull 경로와 새 태그로 변경했습니다.</td></tr>
+                    </tbody></table>
+                </section>
+                <section id="verification">
+                    <p class="section-kicker">04 / VERIFICATION</p>
+                    <h2>새 이미지가 실제로 사용되는지 확인했습니다.</h2>
+                    <div class="case-result"><p><strong>확인 결과</strong></p><p>두 Deployment의 롤아웃 상태와 image 필드를 확인하고, 신규 Pod 상태와 애플리케이션 로그까지 확인했습니다. 변경 전 이미지 주소를 남겨 복구 기준도 확보했습니다.</p></div>
+                    <p>확인한 범위는 이미지 교체와 신규 Pod 기동입니다. 장기 운영 안정성이나 성능 변화까지 측정한 결과로 설명하지 않습니다.</p>
+                    <a class="case-link" href="https://goodsosbva.tistory.com/474" target="_blank" rel="noopener noreferrer">작업 기록 원문 보기</a>
+                    <div class="case-next"><a href="case-gitops.html">이전 사례: GitOps 배포 복구</a><a href="case-security-plan.html">다음 사례: 보안 패치 대응 설계</a></div>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer class="footer wrap"><span>© 2026 권현성. Infrastructure &amp; DevOps Engineer.</span><a href="#main">맨 위로</a></footer>
+</body>
+</html>
