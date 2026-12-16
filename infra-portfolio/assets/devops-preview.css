@@ -1,0 +1,29 @@
+.profile-socials a:nth-child(1){--x:128px;--y:-54px}
+.profile-socials a:nth-child(2){--x:128px;--y:54px}
+@media(max-width:400px){.profile-socials a:nth-child(1){--x:105px;--y:-48px}.profile-socials a:nth-child(2){--x:105px;--y:48px}}
+.hero-summary{max-width:720px;margin:18px auto 12px;color:var(--muted);font-size:17px;line-height:1.8}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:24px 0 10px}
+.hero-actions a{display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:750;transition:border-color 180ms ease,background 180ms ease}
+.hero-actions a:first-child{border-color:var(--ink);background:var(--ink);color:#fff}
+.hero-actions a:hover{border-color:var(--accent);background:#edf5ff;color:var(--ink)}
+.chat-compose input{background:#fff;color:var(--ink);border-color:#cbd9e8}
+.chat-compose input::placeholder{color:#7c8fa6}
+.chat-compose button{width:88px;background:var(--ink);font-size:13px;font-weight:750;cursor:pointer}
+.chat-compose button:hover{background:#285d9a}
+.scope-list{margin-top:36px}
+.scope-list div{grid-template-columns:230px 1fr;padding:25px 0}
+.scope-list h3{font-size:17px;letter-spacing:-.025em}
+.scope-list p{font-size:16px;line-height:1.7}
+.scope-list code{padding:2px 4px;border-radius:4px;background:#f2f6fc;font-size:.9em}
+.skill-showcase{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skill-logos>span{padding:5px 9px;border:1px solid #dce6f2;border-radius:999px;background:#fff;font-size:13px}
+@media(max-width:900px){.skill-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero-summary{font-size:15px}.scope-list div{grid-template-columns:1fr;gap:8px}.skill-showcase{grid-template-columns:1fr}}
+
+.showcase-link{padding-bottom:3px;border-bottom:1px solid #98bade}
+.blog-more{display:inline-block;border-bottom:1px solid var(--accent);padding-bottom:4px;color:var(--accent);font-size:13px;font-weight:700}
+.blog-more{margin-top:24px}
+.project-row{grid-template-columns:60px 1fr}
+@media(max-width:700px){.hero-actions a{flex:1;justify-content:center;min-width:140px}}
+@media(max-width:700px){.project-row{grid-template-columns:28px 1fr}.chat-compose button{width:82px}}
+@media(prefers-reduced-motion:reduce){.hero-actions a{transition:none}}

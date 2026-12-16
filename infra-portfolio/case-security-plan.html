@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>보안 패치 대응 설계 | 권현성</title>
+    <meta name="description" content="플랫폼 JVM과 애플리케이션 이미지의 보안 패치 변경 위치와 검증 절차를 나눠 설계한 기록" />
+    <link rel="icon" href="assets/favicon-smile.ico" sizes="any" />
+    <link rel="stylesheet" href="assets/editorial-home.css" />
+    <link rel="stylesheet" href="assets/case-page.css" />
+</head>
+<body>
+    <a class="skip" href="#main">본문으로 바로가기</a>
+    <header class="header">
+        <nav class="nav wrap" aria-label="주요 메뉴">
+            <a class="nav-github" href="https://github.com/goodsosbva" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="brand" href="index.html" aria-label="권현성 홈">KHS</a>
+            <div class="nav-links"><a href="index.html#profile">프로필</a><a href="index.html#work">사례</a><a href="index.html#study">학습</a><a href="index.html#scope">역량</a><a href="index.html#contact">연락</a></div>
+        </nav>
+    </header>
+    <main id="main" tabindex="-1">
+        <section class="case-hero wrap" aria-labelledby="case-title">
+            <a class="case-back" href="index.html#work">프로젝트 목록</a>
+            <p class="section-kicker">CASE 03 / 변경안 설계 / SECURITY</p>
+            <h1 id="case-title">한 번의 패치 요청,<br /><em>여러 곳의 실행 환경.</em></h1>
+            <p class="case-lede">Java와 NGINX 보안 점검 요청을 플랫폼 JVM 설정과 애플리케이션 이미지 변경으로 나눴습니다. 어디를 바꾸고 무엇을 확인해야 하는지 정리한 설계 사례입니다.</p>
+            <dl class="case-facts">
+                <div><dt>담당 범위</dt><dd>변경 대상 분류, 설정 변경안, 배포 후 확인 절차</dd></div>
+                <div><dt>기술 환경</dt><dd>Jenkins, SonarQube, Helm, Jib, Node, NGINX</dd></div>
+                <div><dt>현재 상태</dt><dd>변경안 설계와 검증 절차 정리</dd></div>
+            </dl>
+        </section>
+        <div class="case-layout wrap">
+            <aside class="case-toc"><nav aria-label="사례 목차"><p>이 사례의 흐름</p><a href="#situation">문제와 범위</a><a href="#mapping">변경 위치</a><a href="#verification">검증 설계</a><a href="#boundary">현재 범위</a></nav></aside>
+            <article class="case-article">
+                <section id="situation">
+                    <p class="section-kicker">01 / SITUATION</p>
+                    <h2>같은 패치도 실행 위치에 따라 방법이 다릅니다.</h2>
+                    <p>요청에는 Java와 NGINX 점검이 함께 들어 있었지만 실제 변경 대상은 한 프로세스가 아니었습니다. Jenkins와 SonarQube는 플랫폼에서 JVM으로 실행되고, Java 애플리케이션은 별도 기반 이미지 위에서 빌드됩니다. React 서비스는 Node 빌드 단계와 NGINX 서비스 단계가 나뉩니다.</p>
+                    <p>한 설정만 바꾸고 끝내면 다른 실행 위치가 남을 수 있어, 대상을 먼저 분류했습니다.</p>
+                    <figure class="architecture-figure">
+                        <div class="architecture-scroll"><img src="assets/diagrams/security-plan-architecture.svg" alt="보안 점검 요청에서 Jenkins와 SonarQube의 JVM 옵션, Java 기반 이미지, React 서비스의 Node와 NGINX 이미지로 나뉘는 변경안 구성도입니다. 설계 범위로 표시되어 있습니다." width="1000" height="610" loading="lazy" /></div>
+                        <figcaption>같은 패치 요청이라도 실행 위치가 달라 변경 지점을 세 갈래로 나눴습니다. 전체 배포 완료 그림이 아닌 설계 범위입니다.<span class="architecture-hint">화면이 좁으면 그림을 좌우로 움직여 볼 수 있습니다.</span></figcaption>
+                    </figure>
+                </section>
+                <section id="mapping">
+                    <p class="section-kicker">02 / MAPPING</p>
+                    <h2>변경 위치를 실행 단위로 나눴습니다.</h2>
+                    <table class="case-table"><tbody>
+                        <tr><th scope="row">Jenkins와 SonarQube</th><td>각 프로세스가 읽는 JVM 옵션을 Helm 값에서 관리하도록 변경안을 정리했습니다.</td></tr>
+                        <tr><th scope="row">Jenkins 에이전트</th><td>에이전트 JVM 옵션과 환경변수를 확인하고 재연결 후 적용 여부를 살피는 순서를 잡았습니다.</td></tr>
+                        <tr><th scope="row">Java 애플리케이션</th><td>Jib가 사용하는 기반 이미지를 점검하고 새 이미지를 빌드하는 변경안을 구성했습니다.</td></tr>
+                        <tr><th scope="row">React 서비스</th><td>Node 빌드 이미지와 NGINX 서비스 이미지를 별도 대상으로 다뤘습니다.</td></tr>
+                    </tbody></table>
+                    <div class="case-note"><strong>설계 기준</strong><p>설정 파일의 변경과 실행 중인 프로세스의 반영은 별개의 확인 단계입니다. Helm 값과 이미지 태그를 바꾼 뒤 실제 JVM 옵션과 새 컨테이너가 사용되는지 확인하도록 했습니다.</p></div>
+                </section>
+                <section id="verification">
+                    <p class="section-kicker">03 / VERIFICATION PLAN</p>
+                    <h2>롤아웃 뒤에도 실제 실행 상태를 보도록 했습니다.</h2>
+                    <p>Jenkins를 먼저 확인하고 SonarQube로 이어지는 배포 순서를 준비했습니다. 롤아웃 상태와 로그인, 빌드 동작을 확인한 뒤 Java 프로세스가 받은 옵션을 조회하도록 했습니다.</p>
+                    <p>애플리케이션 이미지는 기반 이미지와 태그를 대조하고, 배포 후 새 컨테이너가 적용됐는지 확인하는 절차를 넣었습니다. 에이전트는 재연결 후 시작 명령을 확인하도록 정리했습니다.</p>
+                </section>
+                <section id="boundary">
+                    <p class="section-kicker">04 / CURRENT SCOPE</p>
+                    <h2>이 페이지는 설계 결과를 보여줍니다.</h2>
+                    <div class="case-result"><p><strong>현재 범위</strong></p><p>변경 대상과 설정 변경안, 확인 절차를 정리했습니다. 모든 대상의 패치 배포와 검증이 끝났다는 성과로 제시하지 않습니다.</p></div>
+                    <p>Jenkins 한 대상의 JVM 옵션 적용 과정은 별도 공개 글에 기록했습니다. 그 기록이 이 페이지의 전체 변경안 완료를 뜻하지는 않습니다.</p>
+                    <a class="case-link" href="https://goodsosbva.tistory.com/488" target="_blank" rel="noopener noreferrer">관련 Jenkins 작업 기록 보기</a>
+                    <div class="case-next"><a href="case-image-patch.html">이전 사례: 폐쇄망 이미지 패치</a><a href="index.html#work">프로젝트 목록</a></div>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer class="footer wrap"><span>© 2026 권현성. Infrastructure &amp; DevOps Engineer.</span><a href="#main">맨 위로</a></footer>
+</body>
+</html>

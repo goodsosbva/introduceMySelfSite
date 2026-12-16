@@ -1,0 +1,10 @@
+.profile-cover-static{cursor:default}
+.hero-summary{max-width:720px;margin:18px auto 12px;color:var(--muted);font-size:17px;line-height:1.8}
+.scope-list{margin-top:36px}
+.scope-list div{grid-template-columns:230px 1fr;padding:25px 0}
+.scope-list h3{font-size:17px;letter-spacing:-.025em}
+.scope-list p{font-size:16px;line-height:1.7}
+.skill-showcase{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skill-logos>span{padding:5px 9px;border:1px solid #dce6f2;border-radius:999px;background:#fff;font-size:13px}
+@media(max-width:900px){.skill-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero-summary{font-size:15px}.scope-list div{grid-template-columns:1fr;gap:8px}.skill-showcase{grid-template-columns:1fr}}

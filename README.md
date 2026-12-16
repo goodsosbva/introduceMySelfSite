@@ -1,5 +1,7 @@
 # 권현성 자기소개 사이트
 
+[포트폴리오 선택 화면](index.html)에서 Frontend와 Infrastructure & DevOps 사이트를 선택할 수 있습니다.
+
 앞으로 전환할 React 사이트와 계속 업데이트할 기존 HTML 사이트를 분리했습니다.
 
 | 폴더 | 용도 | 수정 기준 |
@@ -56,3 +58,9 @@ pnpm dev
 기존 루트 `html/`에서 수정 중이던 세 파일은 내용을 그대로 [archive/html-root/](archive/html-root/)에 보존했습니다. 이전 경로와 새 경로는 [보관 안내](archive/README.md)에서 확인할 수 있습니다.
 
 `git-simulation/`은 별도 Git 연습 저장소이고, `.codex-temp/`는 참고 작업 자료입니다. 사이트 소스와 별개로 유지합니다.
+
+## 인프라 자기소개 사이트
+
+[인프라 자기소개 사이트 열기](infra-portfolio/index.html)
+
+인프라와 DevOps 중심의 별도 사이트입니다. 프로젝트 상세 페이지와 그림은 `infra-portfolio/`에서 관리합니다. 기존 HTML 사이트와 React 전환 작업은 위 안내에 따라 계속 별도로 관리합니다.
